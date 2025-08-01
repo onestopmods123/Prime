@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>MODS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+
+    if (localStorage.getItem("authStep3") !== "true") {
+      window.location.href = "index.html";
+    }
+    // Download confirmation
+    // document.addEventListener("DOMContentLoaded", function () {
+    //   document.querySelectorAll('.bottom-inner-div a').forEach(function (link) {
+    //     link.addEventListener('click', function (e) {
+    //       if (link.getAttribute('href')) {
+    //         const app = link.getAttribute('download') || 'file';
+    //         if (!confirm(`Do you want to download "${app}"?`)) {
+    //           e.preventDefault();
+    //         }
+    //       }
+    //     });
+    //   });
+      // Card keyboard accessibility
+      document.querySelectorAll('.card').forEach(function (card) {
+        card.setAttribute('tabindex', '0');
+        card.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            const btn = card.querySelector('button');
+            if (btn && !btn.disabled) btn.click();
+          }
+        });
+      });
+    });
+  </script>
+</head>
+
+<body>
+  <header>
+    <h1>Unlocked MOD Apps</h1>
+  </header>
+  <section class="ads">
+    <div class="ad-slot">Ad Slot 1</div>
+    <div class="ad-slot">Ad Slot 2</div>
+  </section>
+  <section>
+    <ul>
+      <li>
+        <div class="card">
+          <div class="upper-inner-div">
+            <img src="Images/Prime.png" alt="Netflix Logo">
+          </div>
+          <div class="bottom-inner-div">
+            <a href="apk/PrimeVideo_Pro_Mod.apk" download="Netflix">
+              <button>Download</button>
+            </a>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </section>
+  <footer>
+    <p>&copy; 2025 MOD OTT Channel</p>
+  </footer>
+</body>
+
+</html>

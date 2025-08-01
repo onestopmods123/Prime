@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Authentication Step 1</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+
+    if (!sessionStorage.getItem("visited")) {
+      sessionStorage.setItem("visited", "yes");
+
+      // Redirect to index.html if the user opens directly on a subpage
+      if (!window.location.pathname.endsWith("index.html")) {
+        window.location.href = "index.html";
+      }
+    }
+    let timeLeft = 15;
+    function startTimer() {
+      const countdown = document.getElementById("countdown");
+      const nextBtn = document.getElementById("nextBtn");
+      const spinner = document.getElementById("spinner");
+      nextBtn.disabled = true;
+      spinner.style.display = "inline-block";
+      const interval = setInterval(() => {
+        timeLeft--;
+        countdown.innerText = `Please wait ${timeLeft} seconds...`;
+        if (timeLeft <= 0) {
+          clearInterval(interval);
+          nextBtn.disabled = false;
+          spinner.style.display = "none";
+          nextBtn.focus();
+          countdown.innerText = "Step complete. Proceed.";
+          localStorage.setItem("authStep1", "true");
+        }
+      }, 1000);
+    }
+    window.onload = startTimer;
+  </script>
+  <style>
+    /* Spinner style */
+    .spinner {
+      display: none;
+      width: 18px;
+      height: 18px;
+      border: 3px solid #eee;
+      border-top: 3px solid #0078d7;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      vertical-align: middle;
+      margin-left: 8px;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Step 1: Verification</h1>
+  </header>
+  <section style="text-align:center; margin-top:24px;">
+    <a href="https://g.co/payinvite/u65n29k" target="_blank">
+      <img src="Images/gpay.jpg" alt="GPay Ad"
+        style="width:120px; margin:12px; border-radius:8px; box-shadow:0 1px 4px #888;">
+    </a>
+  </section>
+  <section class="hero" tabindex="0">
+    <p id="countdown">Please wait 15 seconds...</p>
+    <a href="auth2.html">
+      <button id="nextBtn" aria-disabled="true">
+        Next
+        <span class="spinner" id="spinner"></span>
+      </button>
+    </a>
+  </section>
+  <!-- <section style="text-align:center; margin-top:32px;">
+    <form id="captchaForm">
+      <label style="font-size:1.1em;">
+        <input type="checkbox" id="captchaCheckbox" required>
+        I am not a robot
+      </label>
+      <br><br>
+      <div id="imagePuzzle" style="margin-bottom:16px;"></div>
+      <button id="proceedBtn" type="submit"
+        style="padding:10px 24px; font-size:1em; border-radius:6px; background:#0078d7; color:#fff; border:none; cursor:pointer;">Proceed</button>
+    </form>
+    <div id="captchaError" style="color:red; margin-top:8px;"></div>
+  </section> -->
+  <section style="text-align:center; margin-top:32px;">
+    <img src="Images/uber_offer.png" alt="Uber Offer"
+      style="width:220px; margin:12px; border-radius:8px; box-shadow:0 1px 8px #888;">
+    <a href="https://referrals.uber.com/refer?id=utnrvxzt5bkp" target="_blank"></a>
+  </section>
+  <script>
+
+    if (!sessionStorage.getItem("visited")) {
+      sessionStorage.setItem("visited", "yes");
+
+      // Redirect to index.html if the user opens directly on a subpage
+      if (!window.location.pathname.endsWith("index.html")) {
+        window.location.href = "index.html";
+      }
+    }
+    // Image puzzle verification
+    const images = [
+      { src: 'Images/Netflix.jpg', alt: 'Netflix' },
+      { src: 'Images/Disney.jpeg', alt: 'Disney+' },
+      { src: 'Images/Prime.png', alt: 'Prime' },
+      { src: 'Images/Sonyliv.png', alt: 'SonyLiv' }
+    ]
+    const correctIndex = Math.floor(Math.random() * images.length);
+    const puzzleContainer = document.getElementById('imagePuzzle');
+    puzzleContainer.innerHTML = '<p>Select the <b>' + images[correctIndex].alt + '</b> logo:</p>';
+    const shuffled = images.slice().sort(() => Math.random() - 0.5);
+    shuffled.forEach((img, idx) => {
+      const el = document.createElement('img');
+      el.src = img.src;
+      el.alt = img.alt;
+      el.style = 'width:80px; margin:8px; border-radius:8px; box-shadow:0 1px 4px #888; cursor:pointer;';
+      el.onclick = function () {
+        el.style = 'width:80px; margin:8px; border-radius:8px; box-shadow:0 1px 4px #888; cursor:pointer;';
+        el.onclick = function () {
+          document.querySelectorAll('#imagePuzzle img').forEach(i => i.style.border = '');
+          el.style.border = '3px solid #0078d7';
+          el.setAttribute('data-selected', 'true');
+          puzzleContainer.setAttribute('data-selected', img.alt);
+        };
+        puzzleContainer.appendChild(el);
+      });
+    document.getElementById('captchaForm').onsubmit = function (e) {
+      if (!document.getElementById('captchaCheckbox').checked) {
+        document.getElementById('captchaError').innerText = 'Please confirm you are not a robot.';
+        e.preventDefault();
+        return;
+      }
+      if (puzzleContainer.getAttribute('data-selected') !== images[correctIndex].alt) {
+        document.getElementById('captchaError').innerText = 'Please select the correct image for verification.';
+        e.preventDefault();
+        return;
+      }
+      document.getElementById('captchaError').innerText = '';
+    };
+  </script>
+  <footer style="text-align:center; color:#888; margin-top:40px; font-size:0.95em;">
+    <p>&copy; 2025 MOD OTT Channel | For support, contact <a href="mailto:support@ottmods.com"
+        style="color:#0078d7;">support@ottmods.com</a></p>
+    <p>All trademarks and logos are property of their respective owners. This site is for educational purposes only.</p>
+  </footer>
+</body>
+
+</html>
